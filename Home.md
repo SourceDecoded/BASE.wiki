@@ -43,7 +43,7 @@ index.html
 
 </pre>
 
-The exmaple provided above would assume that you had a directory structure like this:
+The example provided above would assume that you had a directory structure like this:
 <pre>
 index.html
 BASE.js
