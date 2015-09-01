@@ -121,9 +121,9 @@ A script loader needs to know where to find scripts to load.  AMD-style loaders,
 
 In the example above, when BASE.require is asked for "LG.dataModel.Employee", this is what happens:
 * BASE.require starts at the defined "root".  In this case, "/scripts".
-* The loader then explodes the name of the requested object on periods and turns that into a directory path to an object, and adds it to the root.  The directory becomes "/scripts/LG/dataModel". The file that will be loaded is the last part of the requested name, plus ".js".  All told, BASE.require will try to load a file at "/scripts/LG/dataModel/Employee.js".  This is done by adding a <code>&lt;script&gt;</code> tag to the HEAD of the document when in a browser, and by <code>require(path)</code> when in node.js.
+* The loader then changes the name of the requested object on periods and turns that into a directory path to an object, and adds it to the root.  The directory becomes "/scripts/LG/dataModel". The file that will be loaded is the last part of the requested name, plus ".js".  All told, BASE.require will try to load a file at "/scripts/LG/dataModel/Employee.js".  This is done by adding a <code>&lt;script&gt;</code> tag to the HEAD of the document when in a browser, and by <code>require(path)</code> when in node.js.
 * If the file doesn't load, a 404 is thrown in the browser console, or similar error in node.js.
-At this point, BASE.require &lt;strong&gt;is not&lt;/strong&gt; done, even if the file loads successfully.  The number one frustration with BASE.require is a misunderstanding of what happens (or often doesn't happen) next.
+At this point, BASE.require **is not** done, even if the file loads successfully.  The number one frustration with BASE.require is a misunderstanding of what happens (or often doesn't happen) next.
 * Even if the script loads successfully, BASE.require will only fire the callback if the requested namespace has been fulfilled.  In this case, the script at "/scripts/LG/dataModel/Employee.js" MUST define a <code>LG.dataModel.Employee</code> object on the global object.  If it doesn't, your program will just sit around, error-less, and you won't know why.
 
 On that note, here's a trick - to check for a broken require dependency, run this in the console:
@@ -135,7 +135,7 @@ Other configs
 What if you don't want to put all your scripts in the same folder, or you are drawing from multiple libraries in multiple locations?
 BASE.require has a few other configuration options you should know about:
 * <code>BASE.require.loader.setNamespace("other.library", "path/to/namespace/root");</code> sets a different root for the specified namespace.  The object "other.library.tools.Hammer" will be expected at "path/to/namespace/root/tools.Hammer.js"
-* <code>BASE.require.loader.setObject("objectName", "path/to/object");</code> will load the specified path when the given object name is required.  It skips the namespace pathing.
+* <code>BASE.require.loader.setObject("objectName", "path/to/object.js");</code> will load the specified path when the given object name is required.  It skips the namespace pathing.
 
 
 Examples
