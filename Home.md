@@ -44,7 +44,7 @@ index.html
 </pre>
 
 The exmaple provided above would assume that you had a directory structure like this:
-&lt;pre &gt;
+<pre>;
 index.html
 BASE.js
 Person.js
