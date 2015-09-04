@@ -21,7 +21,9 @@ The above example is simple but shows some of the options in handling asynchrony
 <pre>
 //...
 
-getMarkets().catch(function(networkError){
+var marketsFuture = getMarkets();
+
+marketsFuture.catch(function(networkError){
    
    // If you return a successful future here it will
    // recover from the error and hand the future to the 
@@ -39,7 +41,9 @@ getMarkets().catch(function(networkError){
 <pre>
 //...
 
-getMarkets().catch(function(networkError){
+var marketsFuture = getMarkets();
+
+marketsFuture.catch(function(networkError){
    
    // If you return a successful future here it will
    // recover from the error and hand the future to the 
