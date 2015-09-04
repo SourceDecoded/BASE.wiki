@@ -36,3 +36,25 @@ BASE.require([
 This example is silly because most of the time its not a local array you are trying to query. But just know that you can switch that provider at anytime and not change any of the existing code.
 
 Queryables are not tightly coupled to their providers. So you can assign new providers on the fly and the queryable will try to get the values from the new provider.
+
+Here is a full list of the property comparative operators.
+
+For strings, numbers, booleans, dates, null.
+isEqualTo(value)
+isNotEqualTo(value)
+
+For strings.
+startsWith(value)
+endsWith(value)
+contains(value)
+
+For numbers, dates.
+isGreaterThan(number)
+isGreaterThanOrEqualTo(number)
+isLessThan(number)
+isLessThanOrEqualTo(number)
+
+
+For comparing to multiple values.
+isIn([1,2,3]) The property is one of these values
+isNotIn([1,2,3])
