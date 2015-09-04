@@ -85,3 +85,28 @@ marketsFuture.catch(function(networkError){
 
 //...
 </pre>
+
+If you return a Future on a chain callback then it will send the value of that future to the next interest callback.
+
+If you return a value on a chain callback then it will wrap your value into a Future, and send it to the next interested callback.
+
+Here is an example.
+
+<pre>
+
+     future.chain(function(){
+         return 4;
+     }).chain(function(number){
+         console.log(number); // --> 4
+     }).try();
+
+     // Or
+
+     future.chain(function(){
+         return Future.fromResult(4);
+     }).chain(function(number){
+         console.log(number); // --> 4
+     }).try();
+</pre>
+
+Also the "chain" method doesn't execute the future. Only "then", and "try" methods actually get the future started.
