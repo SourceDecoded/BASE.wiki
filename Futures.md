@@ -1,0 +1,65 @@
+Futures handle asynchrony beautifully. Promises have become part of the Ecmascript spec, but Futures offer a little more. 
+
+Usually you are handed a future and this is how you can handle the asynchrony.
+
+<pre>
+//...
+ 
+getMarkets().then(function(marketsArray){
+    console.log(marketsArray);
+}).ifError(function(networkError){
+   throw new Error(networkError);
+}).ifCanceled(function(){
+   // Do something if the ajax call was aborted.
+});    
+
+//...
+</pre>
+
+The above example is simple but shows some of the options in handling asynchrony. Below we will show a bit more. Chaining, and Error recovery is important and Futures handle that too.
+
+<pre>
+//...
+
+getMarkets().catch(function(networkError){
+   
+   // If you return a successful future here it will
+   // recover from the error and hand the future to the 
+   // next chain.
+   return Future.fromResult([]);
+
+}).chain(function(marketsArray){
+   // Now we know that we will always have a result, 
+   // regardless if the network went done or not.
+}).try(); 
+
+//...
+</pre>
+
+<pre>
+//...
+
+getMarkets().catch(function(networkError){
+   
+   // If you return a successful future here it will
+   // recover from the error and hand the future to the 
+   // next chain.
+   
+   // Otherwise you can modify the Error, and make a custom message.
+   if (network.statusCode === 500){
+       return Future.fromResult([]);
+   } else {
+       return Future.fromError(new Error("Custom Error Message."));
+   }  
+
+}).chain(function(marketsArray){
+
+   // This method returns another future.
+   return doAnotherQueryAccrossTheNetwork(marketsArray);
+
+}).chain(function(results){
+   // Do something substantial with the results.
+}).try(); 
+
+//...
+</pre>
