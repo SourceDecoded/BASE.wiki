@@ -70,7 +70,7 @@ All you would need to do is to set some configurations.
 &lt;html&gt;
 &lt;head&gt;&lt;/head&gt;
 &lt;body&gt;
-    &lt;script src="BASE.js" &gt;&lt;/script&gt;
+    &lt;script src="scripts/BASE.js" &gt;&lt;/script&gt;
     &lt;script&gt;
         BASE.require.loader.setRoot("/scripts");
         BASE.require(["Employee"], function(){
