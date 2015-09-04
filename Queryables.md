@@ -40,21 +40,59 @@ Queryables are not tightly coupled to their providers. So you can assign new pro
 Here is a full list of the property comparative operators.
 
 For strings, numbers, booleans, dates, null.
-isEqualTo(value)
-isNotEqualTo(value)
+* isEqualTo(value)
+* isNotEqualTo(value)
 
 For strings.
-startsWith(value)
-endsWith(value)
-contains(value)
+* startsWith(value)
+* endsWith(value)
+* contains(value)
 
 For numbers, dates.
-isGreaterThan(number)
-isGreaterThanOrEqualTo(number)
-isLessThan(number)
-isLessThanOrEqualTo(number)
+* isGreaterThan(number)
+* isGreaterThanOrEqualTo(number)
+* isLessThan(number)
+* isLessThanOrEqualTo(number)
 
 
 For comparing to multiple values.
-isIn([1,2,3]) The property is one of these values
-isNotIn([1,2,3])
+* isIn([1,2,3]) The property is one of these values
+* isNotIn([1,2,3])
+
+<pre>
+     //...
+
+    queryable.where(function(expressionBuilder){
+        
+        // You use expressionBuilder.or as well.
+        return expressionBuilder.and(
+            expressionBuilder.property("age").isGreaterThan(20),
+            expressionBuilder.property("name").isEqualTo("John")
+        ); 
+
+    });
+
+    //...
+</pre>
+
+<pre>
+     //...
+
+    queryable.where(function(expressionBuilder){
+        
+        // You use expressionBuilder.or as well.
+        return expressionBuilder.or(
+            expressionBuilder.and(
+                expressionBuilder.property("age").isGreaterThan(20),
+                expressionBuilder.property("name").isEqualTo("John"),
+            ),
+            expressionBuilder.and(
+                expressionBuilder.property("age").isLessThan(20),
+                expressionBuilder.property("name").isEqualTo("Jane"),
+            ),
+        ); 
+
+    });
+
+    //...
+</pre>
