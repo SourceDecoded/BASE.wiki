@@ -1,3 +1,7 @@
+BASE is a set of libraries that help web and nodejs development easier. 
+
+BASE has its own asynchronous script loader which loads scripts based on namespaces. Its explained future below.
+
 BASE.require is a namespace-driven system for lazily managing dependencies at run-time.
 
 Old HTML files became almost unmanageable when it came to script dependencies, and their order. When javascript files were broken out into small snippets of reusable code the HTML pages became harder and harder to maintain. With this problem in mind BASE.require was born.
