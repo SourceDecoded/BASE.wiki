@@ -37,6 +37,9 @@ This example is silly because most of the time its not a local array you are try
 
 Queryables are not tightly coupled to their providers. So you can assign new providers on the fly and the queryable will try to get the values from the new provider.
 
+Property Operators
+---
+
 Here is a full list of the property comparative operators.
 
 For strings, numbers, booleans, dates, null.
@@ -58,6 +61,10 @@ For numbers, dates.
 For comparing to multiple values.
 * isIn([1,2,3]) The property is one of these values
 * isNotIn([1,2,3])
+
+
+Using And and Or
+---
 
 <pre>
      //...
