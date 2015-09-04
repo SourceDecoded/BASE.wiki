@@ -1,5 +1,23 @@
 Futures handle asynchrony beautifully. Promises have become part of the Ecmascript spec, but Futures offer a little more. 
 
+Here is how you create a future.
+
+<pre>
+
+var future = new Future(function(setValue, setError){
+    setTimeout(function(){
+        setValue("Boo");
+    }, 1000);
+});
+
+// Wait one second and print the returned value.
+future.then(function(value){
+    console.log(value);
+});
+
+</pre>
+
+
 Usually you are handed a future and this is how you can handle the asynchrony.
 
 <pre>
