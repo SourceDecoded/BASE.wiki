@@ -1,4 +1,4 @@
-Queryables hold expression trees. From the expression trees you can use Visitor's to output the queryable into that language. The example below is the SQLVisitor.
+Queryables hold expression trees. From the expression trees you can use Visitor's to output the queryable into that language. The example below is the SqlVisitor.
 
 <pre>
 BASE.require([
