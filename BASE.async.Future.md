@@ -199,8 +199,7 @@ var f = future.finally();
 console.log(f === future); // true
 </pre>
 
-Chaining, catching Errors and catching Cancellations.
----
+#Chaining, catching Errors and catching Cancellations.
 
 The following functions are more advanced uses of Futures. And in all honesty, these methods should be what we use more often.
 
@@ -288,7 +287,6 @@ This works just like catch but on cancelations.
 </pre>
 
 # Class Methods
----
 
 Future.fromResult
 ---
