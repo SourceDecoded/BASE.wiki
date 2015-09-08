@@ -191,3 +191,15 @@ This sets the directory for the namespace app. So now anything that begins with 
 <pre>
 BASE.require.loader.setNamespace("app", "/app");
 </pre>
+
+BASE.require.loader.setObject
+---
+BASE.require.loader.setObject(namespace: string, path:string) --> undefined
+
+<pre>
+BASE.require.loader.setObject("jQuery","/jQuery/v2/jQuery-min.js");
+</pre>
+
+BASE.getObject
+---
+BASE.get
