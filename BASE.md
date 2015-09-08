@@ -202,4 +202,19 @@ BASE.require.loader.setObject("jQuery","/jQuery/v2/jQuery-min.js");
 
 BASE.getObject
 ---
-BASE.get
+BASE.getObject(namespace: string) --> object
+
+<pre>
+BASE.getObject("BASE.async.Future");
+</pre>
+
+BASE.namespace
+---
+BASE.namespace(namespace: string) --> boolean
+
+This makes the namespace if its not already there.
+<pre>
+BASE.namespace("app.model");
+
+app.model.Person = function(){};
+</pre>
