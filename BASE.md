@@ -218,3 +218,24 @@ BASE.namespace("app.model");
 
 app.model.Person = function(){};
 </pre>
+
+BASE.extend
+---
+BASE.extend(SubClass: function, SuperClass: function);
+
+<pre>
+var Person = function(){
+    this.firstName = null;
+    this.lastName = null;
+};
+
+var Employee = function(){
+    this.ldapAccountId = null;
+};
+
+BASE.extend(Person, Employee);
+
+var p = new Employee();
+
+console.log(p instanceof Person); // true
+</pre>
