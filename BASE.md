@@ -161,13 +161,33 @@ BASE.require
 BASE.require(namespaces: [], callback?: function) --> BASE.async.Future
 
 <pre>
-    BASE.require(["BASE.web.Url"], function(){
-         var url = new BASE.web.Url("http://google.com/");
-    });
+BASE.require(["BASE.web.Url"], function(){
+    var url = new BASE.web.Url("http://google.com/");
+});
 </pre>
  or
 <pre>
-    BASE.require(["BASE.web.Url"]).then(function(){
-         var url = new BASE.web.Url("http://google.com/");
-    });
+BASE.require(["BASE.web.Url"]).then(function(){
+    var url = new BASE.web.Url("http://google.com/");
+});
+</pre>
+
+BASE.require.loader.setRoot
+---
+BASE.require.loader.setRoot(path: string) --> undefined
+
+This sets the root from where all scripts are retrieved.
+
+<pre>
+BASE.require.loader.setRoot("/lib");
+</pre>
+
+BASE.require.loader.setNamespace
+---
+BASE.require.loader.setNamespace(namespace: string, path: string) --> undefined
+
+This sets the directory for the namespace app. So now anything that begins with the "app" namespace will be looked in the app directory. For Example, "app.model.Person" will be retrieved from "/app/model/Person.js".
+
+<pre>
+BASE.require.loader.setNamespace("app", "/app");
 </pre>
