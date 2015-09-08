@@ -155,3 +155,19 @@ BASE.require([
   });
 });
 </pre>
+
+BASE.require
+---
+BASE.require(namespaces: [], callback?: function) --> BASE.async.Future
+
+<pre>
+    BASE.require(["BASE.web.Url"], function(){
+         var url = new BASE.web.Url("http://google.com/");
+    });
+</pre>
+ or
+<pre>
+    BASE.require(["BASE.web.Url"]).then(function(){
+         var url = new BASE.web.Url("http://google.com/");
+    });
+</pre>
