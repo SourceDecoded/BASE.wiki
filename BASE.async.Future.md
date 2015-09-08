@@ -190,6 +190,7 @@ future.finally
 Instance Method
 
 This method is called on completion. Whether or not it failed or was canceled or completed successfully. Use this method if you just need to know if its done.
+
 future.finally(callback: function) --> Future
 
 <pre>
@@ -284,4 +285,21 @@ This works just like catch but on cancelations.
     // If you want it to execute you need to call "try" because
     // "chain" allows you to compose chains without executing them.
     future.try();  
+</pre>
+
+Class Methods
+---
+
+Future.fromResult
+---
+Class Method
+
+There are times where you need to have a future, but you already have the value. In these circumstances you would use this method to create a Future and set its value to what you inject into it.
+
+Future.fromResult(value: any) --> Future
+
+<pre>
+var f = Future.fromResult("John");
+
+console.log(f.isComplete === true); // true
 </pre>
