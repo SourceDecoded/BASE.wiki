@@ -287,7 +287,7 @@ This works just like catch but on cancelations.
     future.try();  
 </pre>
 
-Class Methods
+# Class Methods
 ---
 
 Future.fromResult
