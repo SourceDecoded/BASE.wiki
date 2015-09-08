@@ -110,3 +110,109 @@ Here is an example.
 </pre>
 
 Also the "chain" method doesn't execute the future. Only "then", and "try" methods actually get the future started.
+
+
+future.then
+---
+Instance Method
+
+Allows you to react when the value is ready.
+
+future.then(callback: function) --> Future
+
+<pre>
+var f = future.then(function(value){
+    // Do something 
+});
+
+console.log(f === future); // true
+</pre>
+
+future.ifError
+---
+Instance Method
+
+Allows you to react to an error.
+
+future.ifError(callback: function) --> Future
+
+<pre>
+var f = future.ifError(function(error){
+    // Do something 
+});
+
+console.log(f === future); // true
+</pre>
+
+future.ifCanceled
+---
+Instance Method
+
+Allows you to react when something cancels the Future. This is different than an error. An example of this is a user may have navigated to another interest which would negate the need for the value we wanted. Good example of this is on an HttpRequest, we may want a report, but the report query takes a few seconds. In that time the user may decided to run another report. The future can abort the xhr because we treat errors differently than cancels.
+
+future.ifCanceled(callback: function) --> Future
+
+<pre>
+var f = future.ifCanceled(function(reason){
+   // Do something 
+});
+
+console.log(f === future); // true
+</pre>
+
+future.cancel
+---
+Instance Method
+
+future.cancel(reason: string) --> Future
+
+<pre>
+var f = future.cancel("User Canceled");
+
+console.log(f === future); // true
+</pre>
+
+Chaining, catching Errors and catching Cancellations.
+---
+
+The following functions are more advance uses of Futures. And in all honesty, these methods should be what we use more often.
+
+future.chain
+---
+Instance Method
+
+On a chain we use an intermediate future to allow us to chain futures together.
+
+future.chain(callback: callback) --> Future
+
+<pre>
+var f = future.chain(function(){
+   return BASE.async.delayAsync(1000);
+}).chain(function(){
+    return getReportAsync();
+}).chain(function(report){
+    // Do something here.
+});
+
+console.log(f === future); // false
+</pre>
+
+This helps us avoid "Callback Hell". Which would look like this.
+
+<pre>
+    var f = future.then(function(value){
+        setTimeout(function(){
+            getReportAsync().then(function(report){
+                // Do something useful.
+            });
+        }, 1000);
+    });
+</pre>
+
+If there is any error handling, it becomes even more exacerbated.
+
+future.catch
+---
+future.catch(callback: function) --> Future
+
+Error with catch is magical. It allows you to react to any error up the chain. You may even want to recover from a certain error, and catch is how you do that.
