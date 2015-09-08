@@ -215,4 +215,22 @@ future.catch
 ---
 future.catch(callback: function) --> Future
 
-Error with catch is magical. It allows you to react to any error up the chain. You may even want to recover from a certain error, and catch is how you do that.
+Error handling with "catch" is magical. It allows you to react to any error up the chain. You may even want to recover from a certain error, and "catch" is how you do that.
+
+<pre>
+    future.chain(function(value){
+        var futureAuthentication = authenticateAsync();
+        return futureAuthentication;
+    }).chain(function(authentication){
+        var profilePictureFuture = getProfilePictureAsync(authentication.userId);
+        return getProfilePictureFuture;
+    }).chain(function(profileImage){
+        displayImage(profileImage);
+    }).catch(function(error){
+        displayDefaultImage();
+    });
+
+    // If you want it to execute you need to call "try" because
+    // "chain" allows you to compose chains without executing them.
+    future.try();  
+</pre>
