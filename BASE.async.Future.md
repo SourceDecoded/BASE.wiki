@@ -172,6 +172,32 @@ var f = future.cancel("User Canceled");
 console.log(f === future); // true
 </pre>
 
+future.try
+---
+Instance Method
+
+This methods starts the retrieval process of the future value.
+future.try() --> Future
+
+<pre>
+var f = future.try();
+
+console.log(f === future); // true
+</pre>
+
+future.finally
+---
+Instance Method
+
+This method is called on completion. Whether or not it failed or was canceled or completed successfully. Use this method if you just need to know if its done.
+future.finally(callback: function) --> Future
+
+<pre>
+var f = future.finally();
+
+console.log(f === future); // true
+</pre>
+
 Chaining, catching Errors and catching Cancellations.
 ---
 
