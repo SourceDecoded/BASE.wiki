@@ -395,3 +395,38 @@ This method allows you to add how a model is persisted. Javascript doesn't nativ
 
 ### Other Added Types Without Subclassing Built-in Types
 * Location
+
+<pre>
+edm.addModel({
+    type: Person,
+    collectionName: "people",
+    properties: {
+        id: {
+            type: Integer,
+            primaryKey: true,
+            autoIncrement: true
+        },
+        firstName: {
+            type: String
+        },
+        lastName: {
+            type: String
+        }
+    }
+});
+</pre>
+
+Declaring Base Class so relationships and other model data is inherited too.
+
+<pre>
+edm.addModel({
+    type: Employee,
+    baseType: Person,
+    collectionName: "employees",
+    properties: {
+        employeeId: {
+            type: Integer
+        }
+    }
+});
+</pre>
