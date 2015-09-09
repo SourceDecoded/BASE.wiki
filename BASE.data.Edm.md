@@ -324,3 +324,16 @@ var relationship = {
 edm.addManyToMany(relationship);
 edm.removeManyToMany(relationship);
 </pre>
+
+edm.getMappingTypes
+---
+
+This method returns a Hashmap. The key is the mapping Type, and the value is the the mapping Type as well.
+
+edm.getMappingTypes() --> BASE.collections.Hashmap
+
+<pre>
+
+var mappingTypes = edm.getMappingTypes().getValues();
+
+</pre>
