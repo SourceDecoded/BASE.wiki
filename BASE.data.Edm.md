@@ -231,7 +231,7 @@ edm.addOneToMany({
 
 </pre>
 
-edm.addOneToMany
+edm.addManyToMany
 ---
 
 This allows you to add a many to many relationship.
@@ -252,4 +252,75 @@ edm.addManyToMany({
     usingMappingType: PersonToPermission
 });
 
+</pre>
+
+edm.removeOneToOne
+---
+
+This allows you to remove a one to one relationship. You must use the same object that you added, because it saves all one to one relationships in an array. 
+
+edm.removeOneToOne(relationship: object) --> undefined
+
+<pre>
+var relationship = {
+    Type: Person, // This should be a Class (function)
+    hasKey: "id", // Primary key of Source
+    hasOne: "hrAccount", // Name of Source's target property
+    ofType: HrAccount, // This should be a Class (function)
+    withKey: "id",  // Primary key of Target
+    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withOne: "person"  // Name of the Target's source property
+};
+
+edm.addOneToOne(relationship);
+
+edm.removeOneToOne(relationship);
+
+</pre>
+
+edm.removeOneToMany
+---
+
+This allows you to remove a one to many relationship. You must use the same object that you added, because it saves all one to many relationships in an array. 
+
+edm.removeOneToMany(relationship: object) --> undefined
+
+<pre>
+var relationship = {
+    Type: Person, // This should be a Class (function)
+    hasKey: "id", // Primary key of Source
+    hasOne: "phoneNumbers", // Name of Source's target array
+    ofType: PhoneNumber, // This should be a Class (function)
+    withKey: "id",  // Primary key of Target
+    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withOne: "person"  // Name of the Target's source property
+};
+
+edm.addOneToMany(relationship);
+edm.removeOneToMany(relationship);
+
+</pre>
+
+edm.removeManyToMany
+---
+
+This allows you to add a many to many relationship. You must use the same object that you added, because it saves all many to many relationships in an array. 
+
+edm.addManyToMany(relationship: object) --> undefined
+
+<pre>
+var relationship = {
+    Type: Person, // This should be a Class (function)
+    hasKey: "id", // Primary key of Source
+    hasMany: "permissions", // Name of Source's target array
+    hasForeignKey: "permissionId" // Foreign key that will be on the mapping entity
+    ofType: Permission, // This should be a Class (function)
+    withKey: "id",  // Primary key of Target
+    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withMany: "people",  // Name of the Target's source property
+    usingMappingType: PersonToPermission
+};
+
+edm.addManyToMany(relationship);
+edm.removeManyToMany(relationship);
 </pre>
