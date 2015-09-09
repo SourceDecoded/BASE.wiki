@@ -94,19 +94,19 @@ Here is an example.
 
 <pre>
 
-     future.chain(function(){
-         return 4;
-     }).chain(function(number){
-         console.log(number); // --> 4
-     }).try();
+future.chain(function(){
+     return 4;
+}).chain(function(number){
+    console.log(number); // --> 4
+}).try();
 
-     // Or
+// Or
 
-     future.chain(function(){
-         return Future.fromResult(4);
-     }).chain(function(number){
-         console.log(number); // --> 4
-     }).try();
+future.chain(function(){
+    return Future.fromResult(4);
+}).chain(function(number){
+    console.log(number); // --> 4
+}).try();
 </pre>
 
 Also the "chain" method doesn't execute the future. Only "then", and "try" methods actually get the future started.
@@ -226,13 +226,13 @@ console.log(f === future); // false
 This helps us avoid "Callback Hell". Which would look like this.
 
 <pre>
-    var f = future.then(function(value){
-        setTimeout(function(){
-            getReportAsync().then(function(report){
-                // Do something useful.
-            });
-        }, 1000);
-    });
+var f = future.then(function(value){
+   setTimeout(function(){
+       getReportAsync().then(function(report){
+           // Do something useful.
+       });
+   }, 1000);
+});
 </pre>
 
 If there is any error handling, it becomes even more exacerbated.
@@ -246,21 +246,22 @@ future.catch(callback: function) --> Future
 Error handling with "catch" is magical. It allows you to react to any error up the chain. You may even want to recover from a certain error, and "catch" is how you do that.
 
 <pre>
-    future.chain(function(value){
-        var futureAuthentication = authenticateAsync();
-        return futureAuthentication;
-    }).chain(function(authentication){
-        var profilePictureFuture = getProfilePictureAsync(authentication.userId);
-        return getProfilePictureFuture;
-    }).chain(function(profileImage){
-        displayImage(profileImage);
-    }).catch(function(error){
-        displayDefaultImage();
-    });
+future.chain(function(value){
+	var futureAuthentication = authenticateAsync();
+	return futureAuthentication;
+}).chain(function(authentication){
+	var profilePictureFuture = getProfilePictureAsync(authentication.userId);
+	return getProfilePictureFuture;
+}).chain(function(profileImage){
+	displayImage(profileImage);
+}).catch(function(error){
+	displayDefaultImage();
+});
 
-    // If you want it to execute you need to call "try" because
-    // "chain" allows you to compose chains without executing them.
-    future.try();  
+// If you want it to execute you need to call "try" because
+// "chain" allows you to compose chains without executing them.
+future.try();  
+
 </pre>
 
 future.catchCanceled
@@ -269,21 +270,21 @@ Instance Method
 
 This works just like catch but on cancelations.
 <pre>
-    future.chain(function(value){
-        var futureAuthentication = authenticateAsync();
-        return futureAuthentication;
-    }).chain(function(authentication){
-        var profilePictureFuture = getProfilePictureAsync(authentication.userId);
-        return getProfilePictureFuture;
-    }).chain(function(profileImage){
-        displayImage(profileImage);
-    }).catchCanceled(function(error){
-        displayDefaultImage();
-    });
+future.chain(function(value){
+	var futureAuthentication = authenticateAsync();
+	return futureAuthentication;
+}).chain(function(authentication){
+	var profilePictureFuture = getProfilePictureAsync(authentication.userId);
+	return getProfilePictureFuture;
+}).chain(function(profileImage){
+	displayImage(profileImage);
+}).catchCanceled(function(error){
+	displayDefaultImage();
+});
 
-    // If you want it to execute you need to call "try" because
-    // "chain" allows you to compose chains without executing them.
-    future.try();  
+// If you want it to execute you need to call "try" because
+// "chain" allows you to compose chains without executing them.
+future.try();  
 </pre>
 
 # Class Methods
