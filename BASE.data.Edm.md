@@ -308,7 +308,7 @@ This allows you to add a many to many relationship. You must use the same object
 
 edm.addManyToMany(relationship: object) --> undefined
 
-<pre>
+<pre style="font-size: 10px;">
 var relationship = {
     Type: Person, // This should be a Class (function)
     hasKey: "id", // Primary key of Source
@@ -318,7 +318,7 @@ var relationship = {
     withKey: "id",  // Primary key of Target
     withForeignKey: "personId",  // Foreign key that ties the two entities together
     withMany: "people",  // Name of the Target's source property
-    usingMappingType: PersonToPermission
+    usingMappingType: PersonToPermission // Mapping Class
 };
 
 edm.addManyToMany(relationship);
