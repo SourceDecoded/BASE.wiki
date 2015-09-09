@@ -225,7 +225,7 @@ edm.addOneToMany({
     hasOne: "phoneNumbers", // Name of Source's target array
     ofType: PhoneNumber, // This should be a Class (function)
     withKey: "id",  // Primary key of Target
-    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withForeignKey: "personId",  // Foreign key
     withOne: "person"  // Name of the Target's source property
 });
 
@@ -244,10 +244,10 @@ edm.addManyToMany({
     Type: Person, // This should be a Class (function)
     hasKey: "id", // Primary key of Source
     hasMany: "permissions", // Name of Source's target array
-    hasForeignKey: "permissionId" // Foreign key that will be on the mapping entity
+    hasForeignKey: "permissionId" // Foreign key for mapping entity
     ofType: Permission, // This should be a Class (function)
     withKey: "id",  // Primary key of Target
-    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withForeignKey: "personId",  // Foreign key for mapping entity
     withMany: "people",  // Name of the Target's source property
     usingMappingType: PersonToPermission
 });
@@ -268,7 +268,7 @@ var relationship = {
     hasOne: "hrAccount", // Name of Source's target property
     ofType: HrAccount, // This should be a Class (function)
     withKey: "id",  // Primary key of Target
-    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withForeignKey: "personId",  // Foreign key
     withOne: "person"  // Name of the Target's source property
 };
 
@@ -292,7 +292,7 @@ var relationship = {
     hasOne: "phoneNumbers", // Name of Source's target array
     ofType: PhoneNumber, // This should be a Class (function)
     withKey: "id",  // Primary key of Target
-    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withForeignKey: "personId",  // Foreign key 
     withOne: "person"  // Name of the Target's source property
 };
 
@@ -313,10 +313,10 @@ var relationship = {
     Type: Person, // This should be a Class (function)
     hasKey: "id", // Primary key of Source
     hasMany: "permissions", // Name of Source's target array
-    hasForeignKey: "permissionId" // Foreign key that will be on the mapping entity
+    hasForeignKey: "permissionId" // Foreign key for mapping entity
     ofType: Permission, // This should be a Class (function)
     withKey: "id",  // Primary key of Target
-    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withForeignKey: "personId",  // Foreign key for mapping entity
     withMany: "people",  // Name of the Target's source property
     usingMappingType: PersonToPermission // Mapping Class
 };
@@ -398,4 +398,3 @@ Added Types
 Other Added Types Without Subclassing Built-in Types
 ---
 * Location
-
