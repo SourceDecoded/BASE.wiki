@@ -337,3 +337,25 @@ edm.getMappingTypes() --> BASE.collections.Hashmap
 var mappingTypes = edm.getMappingTypes().getValues();
 
 </pre>
+
+edm.getAllModels
+---
+
+This method returns all models that are of that type. This includes all subclasses.
+
+edm.getAllModels(Type: function) --> array
+
+<pre>
+
+var models = edm.getAllModels(Person);
+
+</pre>
+
+edm.getPrimaryKeyProperties
+---
+
+This method returns all the primary keys for a Type. This is useful when a type uses a multi-column primary key.
+
+<pre>
+var keys = edm.getPrimaryKeyProperties(Person);
+</pre>
