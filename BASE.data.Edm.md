@@ -185,6 +185,71 @@ BASE.require([
     });
 
 });
+</pre>
 
+#Instance Methods
+
+edm.addOneToOne
+---
+
+This allows you to add a one to one relationship.
+
+edm.addOneToOne(relationship: object) --> undefined
+
+<pre>
+
+edm.addOneToOne({
+    Type: Person, // This should be a Class (function)
+    hasKey: "id", // Primary key of Source
+    hasOne: "hrAccount", // Name of Source's target property
+    ofType: HrAccount, // This should be a Class (function)
+    withKey: "id",  // Primary key of Target
+    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withOne: "person"  // Name of the Target's source property
+});
+
+</pre>
+
+edm.addOneToMany
+---
+
+This allows you to add a one to many relationship.
+
+edm.addOneToMany(relationship: object) --> undefined
+
+<pre>
+
+edm.addOneToMany({
+    Type: Person, // This should be a Class (function)
+    hasKey: "id", // Primary key of Source
+    hasOne: "phoneNumbers", // Name of Source's target array
+    ofType: PhoneNumber, // This should be a Class (function)
+    withKey: "id",  // Primary key of Target
+    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withOne: "person"  // Name of the Target's source property
+});
+
+</pre>
+
+edm.addOneToMany
+---
+
+This allows you to add a many to many relationship.
+
+edm.addManyToMany(relationship: object) --> undefined
+
+<pre>
+
+edm.addManyToMany({
+    Type: Person, // This should be a Class (function)
+    hasKey: "id", // Primary key of Source
+    hasMany: "permissions", // Name of Source's target array
+    hasForeignKey: "permissionId" // Foreign key that will be on the mapping entity
+    ofType: Permission, // This should be a Class (function)
+    withKey: "id",  // Primary key of Target
+    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withMany: "people",  // Name of the Target's source property
+    usingMappingType: PersonToPermission
+});
 
 </pre>
