@@ -379,23 +379,23 @@ This method allows you to add how a model is persisted. Javascript doesn't nativ
 Built-in Types
 ---
 String (VarChar)
-Number
-Boolean
-Date
+* Number
+* Boolean
+* Date
 
 Added Types
 ---
-Integer : Number
-Double : Number
-Float : Number
-Binary : Number
-Decimal : Number
-Byte : Number
-DateTimeOffset : Date
-Enum : Number
-EnumFlag : Number
+* Integer : Number
+* Double : Number
+* Float : Number
+* Binary : Number
+* Decimal : Number
+* Byte : Number
+* DateTimeOffset : Date
+* Enum : Number
+* EnumFlag : Number
 
 Other Added Types Without Subclassing Built-in Types
 ---
-Location
+* Location
 
