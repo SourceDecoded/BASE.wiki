@@ -204,7 +204,7 @@ edm.addOneToOne({
     hasOne: "hrAccount", // Name of Source's target property
     ofType: HrAccount, // This should be a Class (function)
     withKey: "id",  // Primary key of Target
-    withForeignKey: "personId",  // Foreign key that ties the two entities together
+    withForeignKey: "personId",  // Foreign key
     withOne: "person"  // Name of the Target's source property
 });
 
