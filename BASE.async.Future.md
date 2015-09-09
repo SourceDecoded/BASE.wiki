@@ -112,6 +112,8 @@ future.chain(function(){
 Also the "chain" method doesn't execute the future. Only "then", and "try" methods actually get the future started.
 
 
+#Instance Methods
+
 future.then
 ---
 Instance Method
