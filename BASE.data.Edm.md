@@ -306,9 +306,9 @@ edm.removeManyToMany
 
 This allows you to add a many to many relationship. You must use the same object that you added, because it saves all many to many relationships in an array. 
 
-edm.addManyToMany(relationship: object) --> undefined
+edm.removeManyToMany(relationship: object) --> undefined
 
-<pre style="font-size: 10px;">
+<pre>
 var relationship = {
     Type: Person, // This should be a Class (function)
     hasKey: "id", // Primary key of Source
