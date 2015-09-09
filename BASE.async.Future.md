@@ -301,3 +301,52 @@ var f = Future.fromResult("John");
 
 console.log(f.isComplete === true); // true
 </pre>
+
+Future.fromError
+---
+Class Method
+
+As stated above, there are times where you need to make an Future from an Error.
+
+Future.fromError(error: Error) --> Future
+
+<pre>
+var f = Future.fromError(new Error("Custom Error"));
+
+console.log(f.isComplete === true); // true
+</pre>
+
+Future.fromCanceled
+---
+Class Method
+
+There are also times where you may need to make a canceled future.
+
+Future.fromCanceled(reason: string) --> Future
+
+<pre>
+var f = Future.fromCanceled("User Canceled");
+
+console.log(f.isComplete === true); // true
+</pre>
+
+Future.all
+---
+Class Method
+
+Many times you want to run multiple futures at once and be notified that they are all done.
+If any of the futures error out or are canceled, the future that is returned from Future.all will follow suit.
+
+The returned value sent to the callback is an array of values. 
+
+Future.all(futures: Future[]) --> Future
+
+<pre>
+var f = Future.all([futureInt, futureString, FutureObject]);
+
+f.then(function(values){
+    console.log(values[0]); // 1
+    console.log(values[1]); // "string"
+    console.log(values[2]); // {}
+});
+</pre>
