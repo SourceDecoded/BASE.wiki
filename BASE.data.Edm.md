@@ -351,7 +351,7 @@ var models = edm.getAllModels(Person);
 
 </pre>
 
-edm.getPrimaryKeyProperties
+edm.getPrimaryKeyProperties(Type: function)
 ---
 
 This method returns all the primary keys for a Type. This is useful when a type uses a multi-column primary key.
@@ -359,3 +359,43 @@ This method returns all the primary keys for a Type. This is useful when a type 
 <pre>
 var keys = edm.getPrimaryKeyProperties(Person);
 </pre>
+
+edm.getAllKeyProperties
+---
+
+This method returns all keys which include, foreign keys and primary keys.
+
+edm.getAllKeyProperties(Type: function) --> array
+
+<pre>
+var keys = edm.getAllKeyProperties(Person);
+</pre>
+
+edm.addModel
+---
+
+This method allows you to add how a model is persisted. Javascript doesn't natively support types, so the Edm file includes more Types. For example, Integer is just subclass of Number. This allows javascript to be able to understand what the Type is, as well as supply strictly typed systems to save the data appropriately.
+
+Built-in Types
+---
+String (VarChar)
+Number
+Boolean
+Date
+
+Added Types
+---
+Integer : Number
+Double : Number
+Float : Number
+Binary : Number
+Decimal : Number
+Byte : Number
+DateTimeOffset : Date
+Enum : Number
+EnumFlag : Number
+
+Other Added Types Without Subclassing Built-in Types
+---
+Location
+
