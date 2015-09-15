@@ -1,4 +1,4 @@
-BASE is a set of libraries that help web and nodejs development easier. 
+BASE is a set of libraries that helps make web and nodejs development easier. 
 
 BASE has its own asynchronous script loader which loads scripts based on namespaces. Its explained future below.
 
