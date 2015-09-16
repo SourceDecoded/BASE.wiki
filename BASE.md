@@ -138,7 +138,7 @@ Other configs
 ------------------------------------
 What if you don't want to put all your scripts in the same folder, or you are drawing from multiple libraries in multiple locations?
 BASE.require has a few other configuration options you should know about:
-* <code>BASE.require.loader.setNamespace("other.library", "path/to/namespace/root");</code> sets a different root for the specified namespace.  The object "other.library.tools.Hammer" will be expected at "path/to/namespace/root/tools.Hammer.js"
+* <code>BASE.require.loader.setNamespace("other.library", "path/to/namespace/root");</code> sets a different root for the specified namespace.  The object "other.library.tools.Hammer" will be expected at "path/to/namespace/root/tools/Hammer.js"
 * <code>BASE.require.loader.setObject("objectName", "path/to/object.js");</code> will load the specified path when the given object name is required.  It skips the namespace pathing.
 
 
