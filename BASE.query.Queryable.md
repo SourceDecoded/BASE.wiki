@@ -299,3 +299,34 @@ queryable.any(function(expressionBuilder){
 });
 </pre>
 
+queryable.merge
+---
+
+This allows you to merge an existing queryable into this queryable.
+
+queryable.merge(queryable) ==&gt; queryable
+
+<pre>
+var queryable1 = new Queryable().where(function(expressionBuilder){
+    return expressionBuilder.property("firstName").isEqualTo("John");
+});
+
+var queryable2 = new Queryable().where(function(expressionBuilder){
+    return expressionBuilder.property("lastName").isEqualTo("Doe");
+});
+
+var mergedQueryable = queryable1.merge(queryable2);
+</pre>
+
+queryable.copy
+---
+
+This allows you to copy the queryable.
+
+queryable.copy() ==&gt; queryable
+
+<pre>
+var queryable = new Queryable();
+
+var copy = queryable.copy();
+</pre>
