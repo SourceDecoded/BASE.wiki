@@ -110,6 +110,67 @@ var queryable = new Queryable();
 queryable.skip(10);
 </pre>
 
+
+queryable.setParameters
+---
+
+This allows you to send parameters to your query provider. The queryable.setParameters is similiar to  queryable.withParameters. The key difference is that queryable.setParameters adds or overrides existing properties, while queryable.withParameters wipes the existing parameters and sets supplied parameters.
+
+queryable.setParameters(parameters: Object) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.setParameters({
+   param1: "something"
+});
+</pre>
+
+
+queryable.withParameters
+---
+
+This allows you to send parameters to your query provider. The queryable.setParameters is similiar to  queryable.withParameters. The key difference is that queryable.setParameters adds or overrides existing properties, while queryable.withParameters wipes the existing parameters and sets supplied parameters.
+
+queryable.withParameters(parameters: Object) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.withParameters({
+   param1: "something"
+});
+</pre>
+
+queryable.toArrayAsync
+---
+
+This tells the queryable to ask the provider to get the results from the built queryable.
+
+queryable.toArrayAsync() --> Future<Array>
+
+<pre>
+var queryable = new Queryable();
+
+queryable.toArrayAsync().then(function(array){
+    console.log(array.length);
+});
+</pre>
+
+queryable.count
+---
+
+This tells the queryable to ask the provider to get the total count from the built queryable.
+
+queryable.count() --> Future<number>
+
+<pre>
+var queryable = new Queryable();
+
+queryable.count().then(function(count){
+    console.log(count);
+});
+</pre>
 Property Operators
 ---
 
