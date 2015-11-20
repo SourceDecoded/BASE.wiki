@@ -50,7 +50,7 @@ queryable.where(filter: Function) --> queryable
 var queryable = new Queryable();
 
 queryable.where(function(expressionBuilder){
-    return expresssionBuilder.property("name").isEqualTo("Jared");
+    return expressionBuilder.property("name").isEqualTo("Jared");
 });
 </pre>
 
@@ -65,7 +65,7 @@ queryable.orderBy(propertySelector: Function) --> queryable
 var queryable = new Queryable();
 
 queryable.orderBy(function(expressionBuilder){
-    return expresssionBuilder.property("name");
+    return expressionBuilder.property("name");
 });
 </pre>
 
@@ -80,7 +80,7 @@ queryable.orderBy(propertySelector: Function) --> queryable
 var queryable = new Queryable();
 
 queryable.orderByDesc(function(expressionBuilder){
-    return expresssionBuilder.property("name");
+    return expressionBuilder.property("name");
 });
 </pre>
 
