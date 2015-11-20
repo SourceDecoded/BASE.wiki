@@ -27,7 +27,7 @@ BASE.require([
     queryable.provider = arrayProvider;
 
     queryable.toArrayAsync().then(function(array){
-        console.log(array.length); // --> 1
+        console.log(array.length); // --&gt; 1
     });
 });
 
@@ -113,7 +113,7 @@ queryable.where
 
 This allows you to filter your result set with the expression builder.
 
-queryable.where(filter: Function) --> queryable
+queryable.where(filter: Function) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -128,7 +128,7 @@ queryable.orderBy
 
 This allows you to order your result set by a property using the expression builder. The queryable.orderBy is ascending (A-Z). See queryable.orderByDesc to order the result set descending.
 
-queryable.orderBy(propertySelector: Function) --> queryable
+queryable.orderBy(propertySelector: Function) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -143,7 +143,7 @@ queryable.orderByDesc
 
 This allows you to order your result set by a property using the expression builder. This orders your result set descending (Z-A).
 
-queryable.orderBy(propertySelector: Function) --> queryable
+queryable.orderBy(propertySelector: Function) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -158,7 +158,7 @@ queryable.skip
 
 This allows you to skip x amount of results from the result set.
 
-queryable.skip(count: number) --> queryable
+queryable.skip(count: number) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -171,7 +171,7 @@ queryable.take
 
 This allows you to take x amount of results from the result set. So even if there was millions of results, you may choose to only take one.
 
-queryable.take(count: number) --> queryable
+queryable.take(count: number) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -185,7 +185,7 @@ queryable.setParameters
 
 This allows you to send parameters to your query provider. The queryable.setParameters is similiar to  queryable.withParameters. The key difference is that queryable.setParameters adds or overrides existing properties, while queryable.withParameters wipes the existing parameters and sets supplied parameters.
 
-queryable.setParameters(parameters: Object) --> queryable
+queryable.setParameters(parameters: Object) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -201,7 +201,7 @@ queryable.withParameters
 
 This allows you to send parameters to your query provider. The queryable.setParameters is similiar to  queryable.withParameters. The key difference is that queryable.setParameters adds or overrides existing properties, while queryable.withParameters wipes the existing parameters and sets supplied parameters.
 
-queryable.withParameters(parameters: Object) --> queryable
+queryable.withParameters(parameters: Object) --&gt; queryable
 
 <pre>
 var queryable = new Queryable();
@@ -216,7 +216,7 @@ queryable.toArrayAsync
 
 This tells the queryable to ask the provider to get the results from the built queryable.
 
-queryable.toArrayAsync() --> Future<Array>
+queryable.toArrayAsync() --&gt; Future&lt;Array&gt;
 
 <pre>
 var queryable = new Queryable();
@@ -231,7 +231,7 @@ queryable.count
 
 This tells the queryable to ask the provider to get the total count from the built queryable.
 
-queryable.count() --> Future<number>
+queryable.count() --&gt; Future&lt;number&gt;
 
 <pre>
 var queryable = new Queryable();
@@ -246,7 +246,7 @@ queryable.all
 
 This allows you to find out if all results match your queryable.
 
-queryable.all() --> Future<boolean>
+queryable.all() --&gt; Future&lt;boolean&gt;
 
 <pre>
 var queryable = new Queryable();
@@ -275,7 +275,7 @@ queryable.all
 
 This allows you to find out if any of the results match your queryable.
 
-queryable.all() --> Future<boolean>
+queryable.all() --&gt; Future&lt;boolean&gt;
 
 <pre>
 var queryable = new Queryable();
