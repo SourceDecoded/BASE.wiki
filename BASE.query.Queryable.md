@@ -37,6 +37,75 @@ This example is silly because most of the time its not a local array you are try
 
 Queryables are not tightly coupled to their providers. So you can assign new providers on the fly and the queryable will try to get the values from the new provider.
 
+Property Operators
+---
+
+Here is a full list of the property comparative operators on the expression builder.
+
+For strings, numbers, booleans, dates, null.
+* isEqualTo(value)
+* isNotEqualTo(value)
+
+For strings.
+* startsWith(value)
+* endsWith(value)
+* contains(value)
+
+For numbers, dates.
+* isGreaterThan(number)
+* isGreaterThanOrEqualTo(number)
+* isLessThan(number)
+* isLessThanOrEqualTo(number)
+
+
+For comparing to multiple values.
+* isIn([1,2,3]) The property is one of these values
+* isNotIn([1,2,3])
+
+
+Using And and Or
+---
+
+<pre>
+     //...
+
+    queryable.where(function(expressionBuilder){
+        
+        // You use expressionBuilder.or as well.
+        return expressionBuilder.and(
+            expressionBuilder.property("age").isGreaterThan(20),
+            expressionBuilder.property("name").isEqualTo("John")
+        ); 
+
+    });
+
+    //...
+</pre>
+
+Nested.
+
+<pre>
+     //...
+
+    queryable.where(function(expressionBuilder){
+        
+        // You use expressionBuilder.or as well.
+        return expressionBuilder.or(
+            expressionBuilder.and(
+                expressionBuilder.property("age").isGreaterThan(20),
+                expressionBuilder.property("name").isEqualTo("John"),
+            ),
+            expressionBuilder.and(
+                expressionBuilder.property("age").isLessThan(20),
+                expressionBuilder.property("name").isEqualTo("Jane"),
+            ),
+        ); 
+
+    });
+
+    //...
+</pre>
+
 #Instance Methods
 
 queryable.where
@@ -230,71 +299,3 @@ queryable.any(function(expressionBuilder){
 });
 </pre>
 
-Property Operators
----
-
-Here is a full list of the property comparative operators on the expression builder.
-
-For strings, numbers, booleans, dates, null.
-* isEqualTo(value)
-* isNotEqualTo(value)
-
-For strings.
-* startsWith(value)
-* endsWith(value)
-* contains(value)
-
-For numbers, dates.
-* isGreaterThan(number)
-* isGreaterThanOrEqualTo(number)
-* isLessThan(number)
-* isLessThanOrEqualTo(number)
-
-
-For comparing to multiple values.
-* isIn([1,2,3]) The property is one of these values
-* isNotIn([1,2,3])
-
-
-Using And and Or
----
-
-<pre>
-     //...
-
-    queryable.where(function(expressionBuilder){
-        
-        // You use expressionBuilder.or as well.
-        return expressionBuilder.and(
-            expressionBuilder.property("age").isGreaterThan(20),
-            expressionBuilder.property("name").isEqualTo("John")
-        ); 
-
-    });
-
-    //...
-</pre>
-
-Nested.
-
-<pre>
-     //...
-
-    queryable.where(function(expressionBuilder){
-        
-        // You use expressionBuilder.or as well.
-        return expressionBuilder.or(
-            expressionBuilder.and(
-                expressionBuilder.property("age").isGreaterThan(20),
-                expressionBuilder.property("name").isEqualTo("John"),
-            ),
-            expressionBuilder.and(
-                expressionBuilder.property("age").isLessThan(20),
-                expressionBuilder.property("name").isEqualTo("Jane"),
-            ),
-        ); 
-
-    });
-
-    //...
-</pre>
