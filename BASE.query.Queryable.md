@@ -171,6 +171,65 @@ queryable.count().then(function(count){
     console.log(count);
 });
 </pre>
+
+queryable.all
+---
+
+This allows you to find out if all results match your queryable.
+
+queryable.all() --> Future<boolean>
+
+<pre>
+var queryable = new Queryable();
+
+queryable.where(function(expressionBuilder){
+    return expressionBuilder.property("firstName").isEqualTo("John");
+}).all().then(function(allMatch){
+    console.log(allMatch);
+});
+</pre>
+
+or 
+
+<pre>
+var queryable = new Queryable();
+
+queryable.all(function(expressionBuilder){
+    return expressionBuilder.property("firstName").isEqualTo("John");
+}).then(function(allMatch){
+    console.log(allMatch);
+});
+</pre>
+
+queryable.all
+---
+
+This allows you to find out if any of the results match your queryable.
+
+queryable.all() --> Future<boolean>
+
+<pre>
+var queryable = new Queryable();
+
+queryable.where(function(expressionBuilder){
+    return expressionBuilder.property("firstName").isEqualTo("John");
+}).any().then(function(someMatch){
+    console.log(someMatch);
+});
+</pre>
+
+or 
+
+<pre>
+var queryable = new Queryable();
+
+queryable.any(function(expressionBuilder){
+    return expressionBuilder.property("firstName").isEqualTo("John");
+}).then(function(someMatch){
+    console.log(someMatch);
+});
+</pre>
+
 Property Operators
 ---
 
