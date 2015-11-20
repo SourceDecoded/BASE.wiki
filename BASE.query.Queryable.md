@@ -37,10 +37,83 @@ This example is silly because most of the time its not a local array you are try
 
 Queryables are not tightly coupled to their providers. So you can assign new providers on the fly and the queryable will try to get the values from the new provider.
 
+#Instance Methods
+
+queryable.where
+---
+
+This allows you to filter your result set with the expression builder.
+
+queryable.where(filter: Function) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.where(function(expressionBuilder){
+    return expresssionBuilder.property("name").isEqualTo("Jared");
+});
+</pre>
+
+queryable.orderBy
+---
+
+This allows you to order your result set by a property using the expression builder. The queryable.orderBy is ascending (A-Z). See queryable.orderByDesc to order the result set descending.
+
+queryable.orderBy(propertySelector: Function) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.orderBy(function(expressionBuilder){
+    return expresssionBuilder.property("name");
+});
+</pre>
+
+queryable.orderByDesc
+---
+
+This allows you to order your result set by a property using the expression builder. This orders your result set descending (Z-A).
+
+queryable.orderBy(propertySelector: Function) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.orderByDesc(function(expressionBuilder){
+    return expresssionBuilder.property("name");
+});
+</pre>
+
+queryable.skip
+---
+
+This allows you to skip x amount of results from the result set.
+
+queryable.skip(count: number) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.skip(10);
+</pre>
+
+queryable.take
+---
+
+This allows you to take x amount of results from the result set. So even if there was millions of results, you may choose to only take one.
+
+queryable.take(count: number) --> queryable
+
+<pre>
+var queryable = new Queryable();
+
+queryable.skip(10);
+</pre>
+
 Property Operators
 ---
 
-Here is a full list of the property comparative operators.
+Here is a full list of the property comparative operators on the expression builder.
 
 For strings, numbers, booleans, dates, null.
 * isEqualTo(value)
