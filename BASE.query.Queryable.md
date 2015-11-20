@@ -26,7 +26,7 @@ BASE.require([
 
     queryable.provider = arrayProvider;
 
-    queryable.toArray().then(function(array){
+    queryable.toArrayAsync().then(function(array){
         console.log(array.length); // --> 1
     });
 });
