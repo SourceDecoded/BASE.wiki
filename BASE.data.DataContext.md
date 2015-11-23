@@ -122,21 +122,65 @@ dataContext.addEntity
 ===
 This adds entities to the dataContext. This method will place the entity into the added bucket, and upon saving will put the entity into the loaded bucket.
 
+<pre>
+var person = new Person();
+
+dataContext.addEntity(person);
+</pre>
+
 dataContext.loadEntity
 ===
 This loads entities to the dataContext. This method will clone the entity that was supplied and return the entity that was loaded. This is useful if you need to load an entity, but don't know it is already loaded.
+
+<pre>
+var dto = {
+    id: 1,
+    firstName: "John",
+    lastName: "Doe"
+};
+
+var loadedEntity = dataContext.loadEntity(Person, dto);
+</pre>
 
 dataContext.attachEntity
 ===
 This attaches entities to the dataContext. This method will not clone any entities but throw errors if any of the entities attached are already loaded into the DataContext instance.
 
+<pre>
+var person = new Person();
+person.id = 1;
+person.firstName = "John";
+person.lastName = "Doe";
+
+dataContext.attachEntity(person);
+</pre>
+
 dataContext.removeEntity
 ===
 This removes entities from the dataContext. This method will place the entity into the remove bucket, and upon saving will be put into the loaded bucket.
 
+<pre>
+dataContext.people.firstOrDefault(function(expBuilder){
+    return expBuilder.property("firstName").isEqualTo("John");
+}).then(function(person){
+    dataContext.removeEntity(person);
+    dataContext.saveChangesAsync().try();
+});
+</pre>
+
 dataContext.detachEntity
 ===
-This removes entities from all the dataContext buckets and sets its state to detach.
+This will forget the entity was ever loaded into the data context.
+
+<pre>
+dataContext.people.firstOrDefault(function(expBuilder){
+    return expBuilder.property("firstName").isEqualTo("John");
+}).then(function(person){
+    dataContext.removeEntity(person);
+    dataContext.saveChangesAsync().try();
+});
+</pre>
+
 
 dataContext.syncEntity
 ===
