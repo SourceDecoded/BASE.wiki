@@ -43,3 +43,40 @@ saveButton.addEventListener("click", function(){
 You'll notice that the life of the DataContext is with in the click function. A Service on the other hand is a long lived object that keeps no memory of the objects that are being queried for. It's simple the portal to the persistent data layer. The DataContext uses the service to maintain the data in a transaction.
 
 When using a DataContext we need a service, and a service needs an [edm](https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm) (Entity Data Model) . The edm describes the model as it appears in storage, and how the data is associated. 
+
+DataSets are added automatically from the definitions of the model in the edm. The edm relies on the collectionName property found on the model description. 
+
+<pre>
+//...
+var edm = new BASE.data.Edm();
+
+var personModel = {
+    type: Person,
+    collectionName: "people",
+    properties: {
+        id: {
+            type: Integer,
+            primaryKey: true,
+            autoIncrement: true
+        },
+        firstName: {
+            type: String
+        },
+        lastName: {
+            type: String
+        }
+    } 
+};
+
+edm.addModel(personModel);
+
+var service = new BASE.data.services.InMemoryService(edm);
+
+//...
+
+var dataContext = new BASE.data.DataContext(service);
+
+console.log(dataContext.people); // ==&gt; DataSet
+
+//...
+</pre>
