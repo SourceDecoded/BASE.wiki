@@ -180,7 +180,8 @@ Gives you the meta data concerning which entities needed to be added, updated an
 
 dataContext.dispose
 ===
+This terminates the data context and allows you to hold on to entities that were part of the data context and hand them off to other data context instances.
 
-
-dataContext.purceChangeTracker
+dataContext.purgeChangeTracker
 ===
+This restores all entities to their initial state. Updated, and Removed go to loaded, and Added go to detached. This doesn't however change the entities back to their initial property values. 
