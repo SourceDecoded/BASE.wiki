@@ -8,7 +8,7 @@ Here is a list of the other technologies that you need to understand while using
 * [BASE.async.Future](https://github.com/SourceDecoded/BASE/wiki/BASE.async.Future)
 * [BASE.query.Queryable](https://github.com/SourceDecoded/BASE/wiki/BASE.query.Queryable)
 
-The DataContext should be used when wanting to make changes to a specific model and its associated models. This usually means short lived instances of the DataContext. However there are exceptions. So that cannot be the rule all principle. A better question to ask yourself is, am I using the DataContext for managing 100's of objects, that are unrelated? If that is the case you should think about using many instances of the DataContext and saving smaller chunks of changes. A DataContext holds everything in memory that it brings from the service. If you keep querying off the DataContext you will eventually have the whole database in memory. That's usually not our intention. I like to think of Forms as a place for an instance of the DataContext. For example where you add, or edit any data is where you should use it. And it should look something like this.
+The DataContext is perfect to use behind a form. Forms usually consist of related data on one or more models. The changes that happen on the form should be handled with the DataContext on a save button click. Here is how it might look.
 
 <pre>
 //...
@@ -39,3 +39,5 @@ saveButton.addEventListener("click", function(){
 //...
 
 </pre>
+
+You'll notice that the life of the DataContext is with in the click function. A Service on the other hand is a long lived object that keeps no memory of the objects that are being queried for. It's simple the portal to the persistent data layer. The DataContext uses the service to maintain the data in a transaction.
