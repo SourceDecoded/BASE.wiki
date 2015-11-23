@@ -46,7 +46,7 @@ When using a DataContext we need a service, and a service needs an [edm](https:/
 
 #DataSet
 
-DataSets are added automatically from the definitions of the model in the edm. The edm relies on the collectionName property found on the model description. 
+DataSets are added automatically from the definitions of the model in the edm. The edm relies on the "collectionName" property found on the model description. 
 
 <pre>
 //...
