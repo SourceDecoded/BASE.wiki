@@ -44,6 +44,8 @@ You'll notice that the life of the DataContext is with in the click function. A 
 
 When using a DataContext we need a service, and a service needs an [edm](https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm) (Entity Data Model) . The edm describes the model as it appears in storage, and how the data is associated. 
 
+#DataSet
+
 DataSets are added automatically from the definitions of the model in the edm. The edm relies on the collectionName property found on the model description. 
 
 <pre>
