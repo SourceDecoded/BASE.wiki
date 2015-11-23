@@ -122,15 +122,18 @@ dataContext.addEntity
 ===
 This adds entities to the dataContext. This method will place the entity into the added bucket, and upon saving will put the entity into the loaded bucket.
 
+dataContext.addEntity(entity) ==&gt; undefined
 <pre>
 var person = new Person();
 
-dataContext.addEntity(person);
+dataContext.addEntity(person:any);
 </pre>
 
 dataContext.loadEntity
 ===
 This loads entities to the dataContext. This method will clone the entity that was supplied and return the entity that was loaded. This is useful if you need to load an entity, but don't know it is already loaded.
+
+dataContext.loadEntity(Type: Function, entity:any) ==&gt; loadedEntity
 
 <pre>
 var dto = {
@@ -146,6 +149,8 @@ dataContext.attachEntity
 ===
 This attaches entities to the dataContext. This method will not clone any entities but throw errors if any of the entities attached are already loaded into the DataContext instance.
 
+dataContext.attachEntity(entity:any) ==&gt; undefined
+
 <pre>
 var person = new Person();
 person.id = 1;
@@ -158,6 +163,8 @@ dataContext.attachEntity(person);
 dataContext.removeEntity
 ===
 This removes entities from the dataContext. This method will place the entity into the remove bucket, and upon saving will be put into the loaded bucket.
+
+dataContext.removeEntity(entity:any) ==&gt; undefined
 
 <pre>
 dataContext.people.firstOrDefault(function(expBuilder){
@@ -172,23 +179,46 @@ dataContext.detachEntity
 ===
 This will forget the entity was ever loaded into the data context.
 
+dataContext.detachEntity(entity:any) ==&gt; undefined
+
 <pre>
 dataContext.people.firstOrDefault(function(expBuilder){
     return expBuilder.property("firstName").isEqualTo("John");
 }).then(function(person){
-    dataContext.removeEntity(person);
-    dataContext.saveChangesAsync().try();
+    dataContext.detachEntity(person);
+    // The entity is now not part of this data context.
+
+    var dataContext2 = new BASE.data.DataContext(service);
+    dataContext.attachEntity(person);
 });
 </pre>
 
 
 dataContext.syncEntity
 ===
-Allows you to update an entity will a newer version without causing change tracker changes. This would be useful in a web socket environment.
+Allows you to update an entity with a newer version without causing change tracker changes. This would be useful in a web socket environment.
+
+dataContext.syncEntity(entity:any, dto: any) ==&gt; undefined
+
+<pre>
+dataContext.people.firstOrDefault(function(expBuilder){
+    return expBuilder.property("firstName").isEqualTo("John");
+}).then(function(person){
+    var dto = {firstName:"Jane"};
+    dataContext.syncEntity(person, dto);
+    console.log(dataContext.getPendingEntities().updated.length);
+});
+</pre>
 
 dataContext.saveEntity
 ===
 Saves the entity and the entities that it depends. This returns a future.
+
+dataContext.saveEntity(entity:any) ==&gt; Future&lt;any&gt;
+
+<pre>
+
+</pre>
 
 dataContext.saveChangesAsync
 ===
