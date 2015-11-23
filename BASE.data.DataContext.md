@@ -108,12 +108,24 @@ dataSet.attach(entity)
 ===
 This attaches an entity to the dataContext without causing any change tracker changes. There may be an error thrown if the entity or any of the associated entities connected to this entity are already loaded into the dataContext. Use dataSet.load if you need to just load it.
 
-dataSet.load(entity) ==&gt;
+dataSet.load(entity)
 ===
 This is used to load dto's, unlike attach, it will clone the object passed and return the newly loaded entity. 
 
-dataSet.createInstance(entity) ==&gt;
+dataSet.createInstance(entity)
 ===
 This creates an instance of the dataSet Type and loads that into the DataContext.
 
 # DataContext instance methods
+
+dataContext.addEntity
+===
+This adds entities to the dataContext. This is like INSERT.
+
+dataContext.loadEntity
+===
+This loads entities to the dataContext. This method will clone the entity that was supplied and return the entity that was loaded. This is useful if you need to load an entity, but don't know it is already loaded.
+
+dataContext.attachEntity
+===
+This attaches entities to the dataContext. This method will not clone any entities but throw errors if any of the entities attached are already loaded into the DataContext instance.
