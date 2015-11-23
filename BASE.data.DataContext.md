@@ -82,3 +82,38 @@ console.log(dataContext.people); // ==&gt; DataSet
 
 //...
 </pre>
+
+DataSet's are queryables. This means that you can start a query like so.
+
+<pre>
+
+//...
+dataContext.people.where(function(expBuilder){
+    return expBuilder.property("firstName").isEqualTo("John");
+}).toArray();
+
+</pre>
+
+#DataSet Instance Methods
+
+dataSet.add(entity)
+===
+This adds an entity to the dataContext. This is like INSERT.
+
+dataSet.remove(entity)
+===
+This removes an entity to the dataContext. This is like DELETE.
+
+dataSet.attach(entity)
+===
+This attaches an entity to the dataContext without causing any change tracker changes. There may be an error thrown if the entity or any of the associated entities connected to this entity are already loaded into the dataContext. Use dataSet.load if you need to just load it.
+
+dataSet.load(entity) ==&gt;
+===
+This is used to load dto's, unlike attach, it will clone the object passed and return the newly loaded entity. 
+
+dataSet.createInstance(entity) ==&gt;
+===
+This creates an instance of the dataSet Type and loads that into the DataContext.
+
+# DataContext instance methods
