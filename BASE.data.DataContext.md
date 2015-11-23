@@ -120,7 +120,7 @@ This creates an instance of the dataSet Type and loads that into the DataContext
 
 dataContext.addEntity
 ===
-This adds entities to the dataContext. This is like INSERT.
+This adds entities to the dataContext. This method will place the entity into the added bucket, and upon saving will put the entity into the loaded bucket.
 
 dataContext.loadEntity
 ===
@@ -129,3 +129,58 @@ This loads entities to the dataContext. This method will clone the entity that w
 dataContext.attachEntity
 ===
 This attaches entities to the dataContext. This method will not clone any entities but throw errors if any of the entities attached are already loaded into the DataContext instance.
+
+dataContext.removeEntity
+===
+This removes entities from the dataContext. This method will place the entity into the remove bucket, and upon saving will be put into the loaded bucket.
+
+dataContext.detachEntity
+===
+This removes entities from all the dataContext buckets and sets its state to detach.
+
+dataContext.syncEntity
+===
+Allows you to update an entity will a newer version without causing change tracker changes. This would be useful in a web socket environment.
+
+dataContext.saveEntity
+===
+Saves the entity and the entities that it depends. This returns a future.
+
+dataContext.saveChangesAsync
+===
+Saves all changes in the change tracker buckets.
+
+dataContext.saveChangesSequentially
+===
+Saves all the entities in linear form. There are times when the order in which you save them matters. The data context remembers which order things where added, updated and deleted. This save guarantees order.
+
+dataContext.asQueryableLocal(Type);
+===
+Allows you to query all the loaded entities of that type.
+
+dataContext.asQueryable(Type);
+===
+Allows you to query all the entities in the persistent layer.
+
+dataContext.getQueryProvider(Type);
+===
+Gets the query provider for the specified Type.
+
+dataContext.getOrm()
+===
+Returns the orm used to maintain relationships.
+
+dataContext.getLoadedEntities
+===
+Return a BASE.collections.Hashmap<Type, array> of loaded entities.
+
+dataContext.getPendingEntities
+===
+Gives you the meta data concerning which entities needed to be added, updated and removed.
+
+dataContext.dispose
+===
+
+
+dataContext.purceChangeTracker
+===
