@@ -6,6 +6,7 @@ Here is a list of the other technologies that you need to understand when using 
 
 * [BASE.async.Future](https://github.com/SourceDecoded/BASE/wiki/BASE.async.Future)
 * [BASE.query.Queryable](https://github.com/SourceDecoded/BASE/wiki/BASE.query.Queryable)
+* [BASE.data.Edm](https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm)
 
 The DataContext is perfect to use behind a form. Forms usually consist of related data on one or more models. The changes that happen on the form should be handled with the DataContext on a save button click. Here is how it might look.
 
@@ -40,3 +41,5 @@ saveButton.addEventListener("click", function(){
 </pre>
 
 You'll notice that the life of the DataContext is with in the click function. A Service on the other hand is a long lived object that keeps no memory of the objects that are being queried for. It's simple the portal to the persistent data layer. The DataContext uses the service to maintain the data in a transaction.
+
+When using a DataContext we need a service, and a service needs an [edm](https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm) (Entity Data Model) . The edm describes the model as it appears in storage, and how the data is associated. 
