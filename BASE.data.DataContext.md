@@ -7,3 +7,35 @@ Here is a list of the other technologies that you need to understand while using
 
 * [BASE.async.Future](https://github.com/SourceDecoded/BASE/wiki/BASE.async.Future)
 * [BASE.query.Queryable](https://github.com/SourceDecoded/BASE/wiki/BASE.query.Queryable)
+
+The DataContext should be used when wanting to make changes to a specific model and its associated models. This usually means short lived instances of the DataContext. However there are exceptions. So that cannot be the rule all principle. A better question to ask yourself is, am I using the DataContext for managing 100's of objects, that are unrelated? If that is the case you should think about using many instances of the DataContext and saving smaller chunks of changes. A DataContext holds everything in memory that it brings from the service. If you keep querying off the DataContext you will eventually have the whole database in memory. That's usually not our intention. I like to think of Forms as a place for an instance of the DataContext. For example where you add, or edit any data is where you should use it. And it should look something like this.
+
+<pre>
+//...
+var edm = new Edm();
+var service = new Service(edm);
+//...
+
+saveButton.addEventListener("click", function(){
+    var firstName = firstNameInput.value;
+    var lastName = lastNameInput.value;
+    var id = idInput.value;
+
+    var dataContext = new BASE.data.DataContext(service);
+
+    dataContext.people.firstOrDefault(function(expBuilder){
+        return expBuilder.property("id").isEqualTo(id);
+    }).then(function(person){
+        person.firstName = firstName;
+        person.lastName = lastName;
+
+        dataContext.saveChangesAsync().then(function(response){
+            console.log("Saved Data!");
+        });
+    });
+
+});
+
+//...
+
+</pre>
