@@ -293,19 +293,19 @@ dataContext.saveChangesSequentially
 ===
 Saves all the entities in linear form. There are times when the order in which you save them matters. The data context remembers which order things where added, updated and deleted. This save guarantees order.
 
-dataContext.asQueryableLocal(Type);
+dataContext.asQueryableLocal
 ===
 Allows you to query all the loaded entities of that type.
 
-dataContext.asQueryable(Type);
+dataContext.asQueryable
 ===
 Allows you to query all the entities in the persistent layer.
 
-dataContext.getQueryProvider(Type);
+dataContext.getQueryProvider
 ===
 Gets the query provider for the specified Type.
 
-dataContext.getOrm()
+dataContext.getOrm
 ===
 Returns the orm used to maintain relationships.
 
