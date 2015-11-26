@@ -100,21 +100,86 @@ dataSet.add(entity)
 ===
 This adds an entity to the dataContext. This is like INSERT.
 
+<pre>
+
+../
+
+var person = new Person();
+dataContext.people.add(person);
+
+dataContext.saveChangesAsync().try();
+
+../
+
+</pre>
+
 dataSet.remove(entity)
 ===
 This removes an entity to the dataContext. This is like DELETE.
+
+<pre>
+
+../
+
+dataContext.people.remove(person);
+
+dataContext.saveChangesAsync().try();
+
+../
+
+</pre>
 
 dataSet.attach(entity)
 ===
 This attaches an entity to the dataContext without causing any change tracker changes. There may be an error thrown if the entity or any of the associated entities connected to this entity are already loaded into the dataContext. Use dataSet.load if you need to just load it.
 
+<pre>
+
+../
+
+var person = new Person();
+person.id = 3;
+
+dataContext.people.attach(person);
+
+../
+
+</pre>
+
 dataSet.load(entity)
 ===
 This is used to load dto's, unlike attach, it will clone the object passed and return the newly loaded entity. 
 
+<pre>
+
+../
+
+var person = new Person();
+person.id = 3;
+
+var loadedPerson = dataContext.people.load(person);
+
+../
+
+</pre>
+
 dataSet.createInstance(entity)
 ===
 This creates an instance of the dataSet Type and loads that into the DataContext.
+
+<pre>
+
+../
+
+var person = dataContext.people.createInstance();
+person.firstName = "John";
+person.lastName = "Doe";
+
+dataContext.saveChangesAsync().try();
+
+../
+
+</pre>
 
 # DataContext instance methods
 
