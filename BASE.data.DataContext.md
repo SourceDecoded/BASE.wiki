@@ -277,17 +277,32 @@ dataContext.people.firstOrDefault(function(expBuilder){
 
 dataContext.saveEntity
 ===
-Saves the entity and the entities that it depends. This returns a future.
+Saves the entity and the entities that it depends on. This returns a future.
 
 dataContext.saveEntity(entity:any) ==&gt; Future&lt;any&gt;
 
 <pre>
+var person = dataContext.people.createInstance();
 
+person.firstName = "John";
+person.lastName = "Doe";
+
+dataContext.saveEntity(person).then(function(){
+    console.log("Saved");
+}).ifError(function(error){
+    console.log("Error");
+});
 </pre>
 
 dataContext.saveChangesAsync
 ===
 Saves all changes in the change tracker buckets.
+
+<pre>
+
+
+
+</pre>
 
 dataContext.saveChangesSequentially
 ===
