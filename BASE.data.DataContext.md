@@ -300,25 +300,73 @@ Saves all changes in the change tracker buckets.
 
 <pre>
 
+var person = dataContext.people.createInstance();
+person.firstName = "John";
 
+dataContext.saveChangesAsync().try();
 
 </pre>
 
 dataContext.saveChangesSequentially
 ===
-Saves all the entities in linear form. There are times when the order in which you save them matters. The data context remembers which order things where added, updated and deleted. This save guarantees order.
+Saves all the entities sequentially. There are times when the order in which you save them matters. The data context remembers which order things where added, updated and deleted.
+
+<pre>
+
+var person = dataContext.people.createInstance();
+var address = dataContext.address.createInstance();
+
+person.firstName = "John";
+person.address = address;
+
+dataContext.saveChangesSequentially().try();
+
+</pre>
 
 dataContext.asQueryableLocal
 ===
 Allows you to query all the loaded entities of that type.
 
+<pre>
+
+dataContext.people.asQueryableLocal().toArray().then(function(people){
+    people.forEach(function(person){
+        // Do something special
+    });
+});
+
+</pre>
+
 dataContext.asQueryable
 ===
-Allows you to query all the entities in the persistent layer.
+Allows you to query all the entities in the persistent database.
+
+<pre>
+dataContext.people.asQueryable().toArray().then(function(people){
+    people.forEach(function(person){
+        // Do something special
+    });
+});
+</pre>
 
 dataContext.getQueryProvider
 ===
 Gets the query provider for the specified Type.
+
+<pre>
+
+var provider = dataContext.getQueryProvider(Person)
+var queryable = new BASE.query.Queryable();
+
+queryable.provider = provider;
+
+queryable.where(function(expBuilder){
+    return expBuilder.property("firstName").isEqualTo("Jared");
+}).toArray().then(function(people){
+    //Do something.
+});
+
+</pre>
 
 dataContext.getOrm
 ===
