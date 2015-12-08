@@ -384,16 +384,64 @@ var service = dataContext.getService();
 
 dataContext.getLoadedEntities
 ===
-Return a BASE.collections.Hashmap<Type, array> of loaded entities.
+Return a BASE.collections.MultiKeyMap<Type, Hashmap> of loaded entities.
+
+<pre>
+
+var loadedEntities = dataContext.getLoadedEntities();
+
+var hashmapPeople = loadedEntities.get(Person);
+var loadedPeople = hashmap.getValues();
+
+</pre>
 
 dataContext.getPendingEntities
 ===
 Gives you the meta data concerning which entities needed to be added, updated and removed.
 
+<pre>
+var buckets = dataContext.getPendingEntities();
+
+var addedEntitiesMetaData = buckets.added;
+
+var metaData = addedEntitiesMetaData [0];
+var entity = metaData.entity;
+var timeChanged = metaData.timestamp;
+</pre>
+
 dataContext.dispose
 ===
 This terminates the data context and allows you to hold on to entities that were part of the data context and hand them off to other data context instances.
 
+<pre>
+
+var dataContext1 = new BASE.data.DataContext(service);
+var person = dataContext1.people.createInstance();
+
+dataContext1.dispose();
+
+dataContext2.people.add(person);
+dataContext2.saveChangesAsync().try();
+
+</pre>
+
 dataContext.purgeChangeTracker
 ===
 This restores all entities to their initial state. Updated, and Removed go to loaded, and Added go to detached. This doesn't however change the entities back to their initial property values. 
+
+<pre>
+
+var person = dataContext.people.createInstance();
+var address = dataContext.people.createinstance();
+
+var pendingEntities = dataContext.getPendingEntities().added;
+
+console.log(pendingEntities.length); // 2
+
+dataContext.purgeChangeTracker();
+
+pendingEntities = dataContext.getPendingEntities().added;
+
+console.log(pendingEntities.length); // 0
+
+</pre>
