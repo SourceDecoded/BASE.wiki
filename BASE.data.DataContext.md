@@ -354,7 +354,6 @@ dataContext.getQueryProvider
 Gets the query provider for the specified Type.
 
 <pre>
-
 var provider = dataContext.getQueryProvider(Person)
 var queryable = new BASE.query.Queryable();
 
@@ -365,12 +364,23 @@ queryable.where(function(expBuilder){
 }).toArray().then(function(people){
     //Do something.
 });
-
 </pre>
 
 dataContext.getOrm
 ===
 Returns the orm used to maintain relationships.
+
+<pre>
+var orm = dataContext.getOrm();
+</pre>
+
+dataContext.getService
+===
+Returns the service used by the data context.
+
+<pre>
+var service = dataContext.getService();
+</pre>
 
 dataContext.getLoadedEntities
 ===
