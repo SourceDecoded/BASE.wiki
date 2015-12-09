@@ -1,14 +1,26 @@
-The DataContext helps developers with handling changes to models. Think of the DataContext as a transaction handler. If you have the need to query for data and modify some of the data and the relationships among that model, then the DataContext is your answer. It handles relationships for you, so you don't have to think about updating foreign keys, or primary keys from a service. The DataContext wants you to think about data as it should be, just data, not so much about the storage structure for persisting the data. 
+The DataContext helps developers handle changes to models. Think of the DataContext as a transaction handler. If you need to query for data and modify some of the data and the relationships among that model, then the DataContext is your answer. It handles relationships for you, so you don't have to think about updating foreign keys, or primary keys from a service. The DataContext wants you to think about data as it should be, just data, not so much about the storage structure for persisting the data. 
+
+Rhett's suggested alternative:
+The DataContext helps developers handle changes to models. Think of the DataContext as a transaction handler. It meets users' need to query and modify data/relationships. The DataContext handles relationships so users don't need to update foreign or primary keys from a service. The DataContext allows users to think about data as it should be, just data, not so much about the storage structure for persisting the data. 
+
 
 The DataContext uses many of the other technologies to handle complexity. It uses Queryables for querying your Service, Futures for asynchrony while interacting with the Service, and Observables for knowing whether or not properties have changed on a instance of a model. 
 
+Rhett's suggested alternative:
+The DataContext uses several other technologies to handle complexity. It uses Queryables for querying the Service, Futures for asynchrony while interacting with the Service, and Observables for checking whether properties have changed on a instance of a model.
+
+
+
 Here is a list of the other technologies that you need to understand when using the DataContext.
+
+Rhett's suggested alternative:
+Here is a list of the other technologies the DataConext uses:
 
 * [BASE.async.Future](https://github.com/SourceDecoded/BASE/wiki/BASE.async.Future)
 * [BASE.query.Queryable](https://github.com/SourceDecoded/BASE/wiki/BASE.query.Queryable)
 * [BASE.data.Edm](https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm)
 
-The DataContext is perfect to use behind a form. Forms usually consist of related data on one or more models. The changes that happen on the form should be handled with the DataContext on a save button click. Here is how it might look.
+The DataContext is perfect to use behind a form. Forms usually consist of related data on one or more models. The changes that happen on the form should be handled with the DataContext on a save button click. Here is how it might look:
 
 <pre>
 //...
@@ -42,7 +54,11 @@ saveButton.addEventListener("click", function(){
 
 You'll notice that the life of the DataContext is with in the click function. A Service on the other hand is a long lived object that keeps no memory of the objects that are being queried for. It's simple the portal to the persistent data layer. The DataContext uses the service to maintain the data in a transaction.
 
-When using a DataContext we need a service, and a service needs an [edm](https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm) (Entity Data Model) . The edm describes the model as it appears in storage, and how the data is associated. 
+Rhett's suggested alternative:
+Notice the life of the DataContext is contained within the click function. A service, alternatively, is a long lived object that keeps no memory of the objects being queried for. The service is simply the portal to the persistent data layer. The DataContext uses the service to maintain the data in a transaction.
+
+The DataConext requires a service and a service requires an [edm]
+(https://github.com/SourceDecoded/BASE/wiki/BASE.data.Edm) (Entity Data Model) . The edm describes the model as it appears in storage, and how the data is associated. 
 
 #DataSet
 
@@ -83,7 +99,7 @@ console.log(dataContext.people); // ==&gt; DataSet
 //...
 </pre>
 
-DataSet's are queryables. This means that you can start a query like so.
+DataSets are queryables. This means users can start a query like so:
 
 <pre>
 
@@ -98,7 +114,7 @@ dataContext.people.where(function(expBuilder){
 
 dataSet.add(entity)
 ===
-This adds an entity to the dataContext. This is like INSERT.
+Adds an entity to the dataContext. This is like INSERT.
 
 <pre>
 
@@ -115,7 +131,7 @@ dataContext.saveChangesAsync().try();
 
 dataSet.remove(entity)
 ===
-This removes an entity to the dataContext. This is like DELETE.
+Removes an entity to the dataContext. This is like DELETE.
 
 <pre>
 
@@ -131,7 +147,10 @@ dataContext.saveChangesAsync().try();
 
 dataSet.attach(entity)
 ===
-This attaches an entity to the dataContext without causing any change tracker changes. There may be an error thrown if the entity or any of the associated entities connected to this entity are already loaded into the dataContext. Use dataSet.load if you need to just load it.
+Attaches an entity to the dataContext without causing any change tracker changes. There may be an error thrown if the entity or any of the associated entities connected to this entity are already loaded into the dataContext. Use dataSet.load if you need to just load it.
+
+Rhett's suggested alternative:
+Attaches an entity to the dataContext without causing any change tracker changes. It may throw an error if the entity or any of the associated entities connected to this entity are already loaded into the dataContext. Use dataSet.load to just load it.
 
 <pre>
 
@@ -150,6 +169,8 @@ dataSet.load(entity)
 ===
 This is used to load dto's, unlike attach, it will clone the object passed and return the newly loaded entity. 
 
+Rhett's suggested alternative:
+Used to load data transfer objects (dto's). Unlike attach, it will clone the object passed and return the newly loaded entity.
 <pre>
 
 ../
@@ -165,7 +186,7 @@ var loadedPerson = dataContext.people.load(person);
 
 dataSet.createInstance(entity)
 ===
-This creates an instance of the dataSet Type and loads that into the DataContext.
+Creates an instance of the dataSet Type and loads it into the DataContext.
 
 <pre>
 
@@ -185,7 +206,7 @@ dataContext.saveChangesAsync().try();
 
 dataContext.addEntity
 ===
-This adds entities to the dataContext. This method will place the entity into the added bucket, and upon saving will put the entity into the loaded bucket.
+Adds entities to the dataContext. This method will place the entity into the added bucket, and upon saving will put the entity into the loaded bucket.
 
 dataContext.addEntity(entity) ==&gt; undefined
 <pre>
@@ -197,6 +218,9 @@ dataContext.addEntity(person:any);
 dataContext.loadEntity
 ===
 This loads entities to the dataContext. This method will clone the entity that was supplied and return the entity that was loaded. This is useful if you need to load an entity, but don't know it is already loaded.
+
+Rhett's suggested alternative:
+Loads entities to the dataContext. It will clone the entity that was supplied and return the entity that was loaded. This is useful if you need to load an entity, but don't know if it is already loaded.
 
 dataContext.loadEntity(Type: Function, entity:any) ==&gt; loadedEntity
 
@@ -214,6 +238,9 @@ dataContext.attachEntity
 ===
 This attaches entities to the dataContext. This method will not clone any entities but throw errors if any of the entities attached are already loaded into the DataContext instance.
 
+Rhett's suggested alternative:
+Attaches entities to the dataContext. It will not clone any entities, but it will throw errors if any of the entities attached are already loaded into the DataContext instance.
+
 dataContext.attachEntity(entity:any) ==&gt; undefined
 
 <pre>
@@ -228,6 +255,9 @@ dataContext.attachEntity(person);
 dataContext.removeEntity
 ===
 This removes entities from the dataContext. This method will place the entity into the remove bucket, and upon saving will be put into the loaded bucket.
+
+Rhett's suggested alternative:
+Removes entities from the dataContext. It will place the entity into the remove bucket, and upon saving will put the entity into the loaded bucket.
 
 dataContext.removeEntity(entity:any) ==&gt; undefined
 
@@ -262,6 +292,9 @@ dataContext.people.firstOrDefault(function(expBuilder){
 dataContext.syncEntity
 ===
 Allows you to update an entity with a newer version without causing change tracker changes. This would be useful in a web socket environment.
+
+Rhett's suggested alternative:
+Updates an entity with a newer version without causing change tracker changes. This is useful in a web socket environment.
 
 dataContext.syncEntity(entity:any, dto: any) ==&gt; undefined
 
@@ -311,6 +344,9 @@ dataContext.saveChangesSequentially
 ===
 Saves all the entities sequentially. There are times when the order in which you save them matters. The data context remembers which order things where added, updated and deleted.
 
+Rhett's suggested alternative:
+Saves all the entities sequentially. There are times when the order in which you save them matters. The data context remembers which order things where added, updated and deleted.
+
 <pre>
 
 var person = dataContext.people.createInstance();
@@ -327,6 +363,9 @@ dataContext.asQueryableLocal
 ===
 Allows you to query all the loaded entities of that type.
 
+Rhett's suggested alternative:
+Queries all the loaded entities of that type.
+
 <pre>
 
 dataContext.people.asQueryableLocal().toArray().then(function(people){
@@ -340,6 +379,9 @@ dataContext.people.asQueryableLocal().toArray().then(function(people){
 dataContext.asQueryable
 ===
 Allows you to query all the entities in the persistent database.
+
+Rhett's suggested alternative:
+Queries all the entities in the persistent database.
 
 <pre>
 dataContext.people.asQueryable().toArray().then(function(people){
@@ -399,6 +441,9 @@ dataContext.getPendingEntities
 ===
 Gives you the meta data concerning which entities needed to be added, updated and removed.
 
+Rhett's suggested alternative:
+Provides (or returns?) the meta data concerning which entities needed to be added, updated and removed.
+
 <pre>
 var buckets = dataContext.getPendingEntities();
 
@@ -412,6 +457,9 @@ var timeChanged = metaData.timestamp;
 dataContext.dispose
 ===
 This terminates the data context and allows you to hold on to entities that were part of the data context and hand them off to other data context instances.
+
+Rhett's suggested alternative:
+Terminates the data context, but holds on to entities that were part of the data context and hands them off to other data context instances. **note: I removed allows, but we can add it back in if that was instructive. I did similar things in some of the others.
 
 <pre>
 
@@ -428,6 +476,9 @@ dataContext2.saveChangesAsync().try();
 dataContext.purgeChangeTracker
 ===
 This restores all entities to their initial state. Updated, and Removed go to loaded, and Added go to detached. This doesn't however change the entities back to their initial property values. 
+
+Rhett's suggested alternative:
+Restores all entities to their initial state. Updated and Removed go to loaded; Added go to detached. This doesn't change the entities back to their initial property values. 
 
 <pre>
 
